@@ -18,7 +18,7 @@ jobs:
       - name: Package format tests
         run: python3 -m unittest discover -s scripts -p test_package_release.py -v
       - name: Rust
-        run: rustup toolchain install 1.100.0 --profile minimal && rustup default 1.100.0
+        run: rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1
       - name: Cache Cargo downloads
         id: registry
         uses: actions/cache@v4
@@ -44,7 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Rust
-        run: rustup toolchain install 1.100.0 --profile minimal --component rustfmt && rustup default 1.100.0
+        run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt && rustup default 1.100.1
       - name: Linux desktop dependencies
         run: |
           sudo apt-get update
@@ -76,7 +76,7 @@ jobs:
         run: python -m unittest discover -s scripts -p test_package_release.py -v
       - name: Rust
         shell: bash
-        run: rustup toolchain install 1.100.0 --profile minimal --component rustfmt && rustup default 1.100.0
+        run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt && rustup default 1.100.1
       - name: Windows shader compiler
         shell: pwsh
         run: |
